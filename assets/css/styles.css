@@ -10,28 +10,28 @@
 /* ---------- Fuentes auto-alojadas (SIL OFL 1.1) ---------- */
 @font-face {
   font-family: "Instrument Serif";
-  src: url("/assets/fonts/instrument-serif.woff2") format("woff2");
+  src: url("../fonts/instrument-serif.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Instrument Serif";
-  src: url("/assets/fonts/instrument-serif-italic.woff2") format("woff2");
+  src: url("../fonts/instrument-serif-italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: "Big Shoulders";
-  src: url("/assets/fonts/big-shoulders-var.woff2") format("woff2");
+  src: url("../fonts/big-shoulders-var.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Inter";
-  src: url("/assets/fonts/inter-var.woff2") format("woff2");
+  src: url("../fonts/inter-var.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -411,7 +411,7 @@ main { display: block; }
   height: 100svh;
   min-height: 36rem;
   overflow: hidden;
-  background: var(--color-ink) url("/assets/img/hero-poster.webp") 72% center / cover no-repeat;
+  background: var(--color-ink) url("../img/hero-poster.webp") 72% center / cover no-repeat;
   color: #fff;
 }
 .hero__video {

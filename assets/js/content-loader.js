@@ -23,7 +23,7 @@
 (function () {
   'use strict';
 
-  var SOURCE = '/data/content.json';
+  var SOURCE = 'data/content.json';
   var URL_ATTRS = ['href', 'src', 'action', 'poster', 'srcset', 'data-src', 'formaction', 'cite'];
 
   function escapeHTML(value) {

@@ -149,7 +149,7 @@
   }
 
   function initSignupPrefill() {
-    var form = document.querySelector('form[action="/api/lead"]');
+    var form = document.querySelector('form[action="api/lead"]');
     if (!form) { return; }
     var params = new URLSearchParams(window.location.search);
     var plan = params.get('plan');
