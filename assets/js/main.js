@@ -3,7 +3,6 @@
  * - Marca <html class="js"> para los revelados (sin JS todo es visible).
  * - Menú desplegable de cristal: aria-expanded, cierre con Escape, clic fuera y foco gestionado.
  * - Cabecera más opaca al hacer scroll.
- * - Vídeo de portada: no se reproduce con prefers-reduced-motion o Save-Data; botón de pausa.
  * - Revelado al hacer scroll con IntersectionObserver.
  * - Inscripción: preselecciona el plan (?plan=) y el correo (?email=) que llegan en la URL.
  */
@@ -76,60 +75,6 @@
     update();
   }
 
-  function initHeroVideo() {
-    var video = document.querySelector('[data-hero-video]');
-    if (!video) { return; }
-    var btn = document.querySelector('[data-video-toggle]');
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var saveData = navigator.connection && navigator.connection.saveData;
-
-    if (reduce || saveData) {
-      video.removeAttribute('autoplay');
-      try { video.pause(); } catch (e) { /* sin vídeo */ }
-      video.classList.add('is-off');
-      return;
-    }
-
-    if (!btn) { return; }
-    btn.hidden = false;
-
-    function setState(paused) {
-      btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-      btn.setAttribute('aria-label', paused ? 'Reproducir vídeo de fondo' : 'Pausar vídeo de fondo');
-      var use = btn.querySelector('use');
-      if (use) { use.setAttribute('href', paused ? '#i-play' : '#i-pause'); }
-    }
-
-    btn.addEventListener('click', function () {
-      if (video.paused) {
-        var p = video.play();
-        if (p && typeof p.catch === 'function') { p.catch(function () {}); }
-        setState(false);
-      } else {
-        video.pause();
-        setState(true);
-      }
-    });
-
-    // Ahorra batería: pausa el vídeo cuando la portada sale de pantalla.
-    if ('IntersectionObserver' in window) {
-      var userPaused = false;
-      btn.addEventListener('click', function () { userPaused = video.paused; });
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            if (!userPaused) {
-              var p = video.play();
-              if (p && typeof p.catch === 'function') { p.catch(function () {}); }
-            }
-          } else {
-            video.pause();
-          }
-        });
-      }, { threshold: 0.1 }).observe(video);
-    }
-  }
-
   function initReveal() {
     var items = document.querySelectorAll('[data-reveal]');
     if (!items.length) { return; }
@@ -176,7 +121,6 @@
   ready(function () {
     initMenu();
     initHeaderScroll();
-    initHeroVideo();
     initReveal();
     initSignupPrefill();
   });

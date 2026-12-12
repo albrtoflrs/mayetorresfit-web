@@ -33,7 +33,8 @@
 
   <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/hero-poster.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/img/hero-mobile-1200.webp" imagesrcset="assets/img/hero-mobile-800.webp 800w, assets/img/hero-mobile-1200.webp 1200w" imagesizes="100vw" media="(max-width: 47.99rem)">
+  <link rel="preload" as="image" type="image/webp" href="assets/img/hero-desktop-2400.webp" imagesrcset="assets/img/hero-desktop-1600.webp 1600w, assets/img/hero-desktop-2400.webp 2400w" imagesizes="100vw" media="(min-width: 48rem)">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script type="application/ld+json">
   {
@@ -154,13 +155,10 @@
 
     <!-- Portada a pantalla completa con vídeo de fondo -->
     <section class="hero" aria-labelledby="hero-title">
-      <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-poster.webp" aria-hidden="true" data-hero-video>
-        <source src="assets/video/hero-720.webm" type="video/webm">
-        <source src="assets/video/hero-720.mp4" type="video/mp4">
-      </video>
-      <button class="hero__pause glass" type="button" aria-pressed="false" aria-label="Pausar vídeo de fondo" data-video-toggle hidden>
-        <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
-      </button>
+      <picture>
+        <source media="(min-width: 48rem)" srcset="assets/img/hero-desktop-1600.webp 1600w, assets/img/hero-desktop-2400.webp 2400w" sizes="100vw" width="2400" height="1350">
+        <img class="hero__img" src="assets/img/hero-mobile-1200.webp" srcset="assets/img/hero-mobile-800.webp 800w, assets/img/hero-mobile-1200.webp 1200w" sizes="100vw" width="1200" height="1600" fetchpriority="high" decoding="async" alt="Maye Torres en tarima de competición NPC, sonriendo con su medalla">
+      </picture>
 
       <div class="hero__layer container">
         <div class="hero__spacer"></div>

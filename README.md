@@ -8,7 +8,7 @@ HTML, CSS y JavaScript nativos, sin compilación: se edita desde GitHub en el m�
 | Antes | Ahora |
 |---|---|
 | Tailwind por CDN, Google Fonts y Material Symbols cargados desde terceros | CSS propio y fuentes auto-alojadas (más rápido y sin enviar la IP a Google) |
-| Portada con foto | Portada a pantalla completa con vídeo de fondo, cristal (glassmorphism) y formulario en píldora |
+| Portada con foto | Portada a pantalla completa con foto nítida, cristal (glassmorphism) y formulario en píldora |
 | Formulario guardaba en Supabase **desde el navegador** con la clave pública y llamaba a un webhook de n8n | El navegador solo habla con `/api/lead`; el servidor valida, envía el correo con **Resend** y (opcional) guarda en Supabase con la clave secreta |
 | reCAPTCHA v2 comprobado solo en el navegador | Cloudflare Turnstile verificado en el servidor + honeypot + trampa de tiempo |
 | Inicio de sesión con Google/Apple/contraseña que no hacía nada | Eliminado (pedía contraseñas sin guardarlas en ningún sitio) |
@@ -33,7 +33,7 @@ HTML, CSS y JavaScript nativos, sin compilación: se edita desde GitHub en el m�
 ├── assets/js/form.js             Envío de formularios y salto a WhatsApp
 ├── assets/js/content-loader.js   Aplica data/content.json a la página
 ├── assets/fonts/                 Instrument Serif, Big Shoulders, Inter (OFL)
-├── assets/img/ · assets/video/   Fotos WebP, logo, imagen para redes y vídeo de portada
+├── assets/img/                   Fotos WebP (portada móvil y escritorio), logo e imagen para redes
 └── functions/
     ├── _shared/util.js           Seguridad, Resend, Supabase y plantilla de correo
     └── api/lead.js · api/reclamo.js
@@ -76,7 +76,7 @@ Si quieres seguir guardando las fichas: Supabase → **Project Settings → API 
 ## Editar contenido sin tocar código
 - **Precios y mensajes de WhatsApp**: `data/content.json` → `plans`. La web y el correo los leen de ahí (`{nombre}` se sustituye por el nombre de la clienta). Si cambias un precio, cámbialo también en `terminos.html`.
 - **Colores y tipografías**: variables al principio de `assets/css/styles.css`.
-- **Vídeo de portada**: el actual se generó a partir de la foto de competición. Para usar un vídeo real, sube `assets/video/hero-720.mp4` y `hero-720.webm` (8-15 s, sin audio, 1280×720, < 2 MB) y `assets/img/hero-poster.webp`.
+- **Foto de portada**: `assets/img/hero-mobile-*.webp` (vertical, móvil) y `hero-desktop-*.webp` (horizontal, escritorio). Si más adelante quieres un vídeo real de Maye entrenando, se puede volver a poner como fondo (8-15 s, sin audio, < 2 MB).
 
 ## Datos pendientes de completar
 
@@ -114,7 +114,6 @@ La fuente "Askan Light" del prompt de referencia es comercial (Commercial Type) 
 | Activo | Fuente | Restricciones |
 |---|---|---|
 | Fotos de Maye y logotipo | Propias | Confirmar derechos del fotógrafo del estudio y del evento NPC |
-| Vídeo de portada | Generado a partir de la foto propia | Ninguna |
 | Iconos | SVG propios dibujados para la web | Ninguna |
 
 El vídeo del prompt de referencia pertenece a otro proyecto y no se usa.

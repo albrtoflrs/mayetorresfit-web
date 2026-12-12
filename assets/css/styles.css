@@ -3,8 +3,8 @@
  * Concepto: editorial de lujo deportivo. Tinta casi negra y hueso cálido,
  * con el rosa del logotipo como único acento. Titulares en serif de alto
  * contraste (eco de la "MT" del logo), cifras y etiquetas en grotesca
- * condensada atlética, texto en Inter. Portada a pantalla completa con vídeo
- * y controles de cristal (glassmorphism) con borde blanco al 10 %.
+ * condensada atlética, texto en Inter. Portada a pantalla completa con foto
+ * nítida (dirección de arte móvil/escritorio) y controles de cristal (glassmorphism) con borde blanco al 10 %.
  */
 
 /* ---------- Fuentes auto-alojadas (SIL OFL 1.1) ---------- */
@@ -411,20 +411,18 @@ main { display: block; }
   height: 100svh;
   min-height: 36rem;
   overflow: hidden;
-  background: var(--color-ink) url("../img/hero-poster.webp") 72% center / cover no-repeat;
+  background: var(--color-ink);
   color: #fff;
 }
-.hero__video {
-  position: absolute;
-  inset: 0;
+.hero picture { position: absolute; inset: 0; }
+.hero__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 72% center;
+  object-position: 50% 12%;
 }
-.hero__video.is-off { display: none; }
-@media (min-width: 48rem) { .hero, .hero__video { background-position: right center; object-position: right center; } }
-@media (min-width: 64rem) { .hero, .hero__video { background-position: center center; object-position: center center; } }
+@media (min-width: 48rem) { .hero__img { object-position: right center; } }
+@media (min-width: 64rem) { .hero__img { object-position: center center; } }
 /* Sin capa oscura completa: solo un velo muy suave en la base para que el texto
    mantenga contraste AA sobre los fotogramas más claros. */
 .hero::after {
@@ -521,22 +519,6 @@ main { display: block; }
   color: #fff;
 }
 .feature-pills--desktop { display: none; }
-
-.hero__pause {
-  position: absolute;
-  z-index: 3;
-  right: max(var(--gutter), env(safe-area-inset-right));
-  top: calc(env(safe-area-inset-top) + 6.25rem);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  color: #fff;
-  cursor: pointer;
-}
-.hero__pause[hidden] { display: none; }
 
 @media (min-width: 40rem) {
   .hero__spacer { display: none; }
@@ -1082,12 +1064,11 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
   .ticker__track { animation: none; }
-  .badge-spin svg { animation: none; }
 }
 
 /* ---------- Impresión (útil para el libro de reclamaciones y textos legales) ---------- */
 @media print {
-  .site-header, .site-footer, .wa-float, .hero__pause, .mobile-menu, .skip-link { display: none !important; }
+  .site-header, .site-footer, .wa-float, .mobile-menu, .skip-link { display: none !important; }
   body { background: #fff; color: #000; }
   .page-legal, .form-page { padding-top: 0; }
 }
