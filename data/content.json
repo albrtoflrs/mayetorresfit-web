@@ -1,0 +1,64 @@
+{
+  "_labels": {
+    "site": "Datos generales",
+    "site.brand": "Nombre de la marca",
+    "site.domain": "Dominio definitivo (sin https://)",
+    "contact": "Contacto",
+    "contact.whatsappNumber": "Número de WhatsApp con prefijo de país, solo dígitos (51…)",
+    "contact.whatsappUrl": "Enlace de WhatsApp (https://wa.me/…)",
+    "contact.instagramUrl": "Enlace de Instagram",
+    "contact.tiktokUrl": "Enlace de TikTok",
+    "contact.email": "Correo de contacto público",
+    "plans": "Planes y precios (la función del formulario lee esta lista para el correo y el mensaje de WhatsApp)",
+    "plans.*.id": "Identificador interno (no cambiar)",
+    "plans.*.name": "Nombre del plan",
+    "plans.*.price": "Precio mostrado",
+    "plans.*.period": "Periodo",
+    "plans.*.whatsappMessage": "Mensaje que se abre en WhatsApp ({nombre} se sustituye por el nombre de la clienta)",
+    "legal": "Datos legales del titular"
+  },
+  "site": {
+    "brand": "Maye Torres Fit",
+    "domain": "{{DOMINIO}}"
+  },
+  "contact": {
+    "whatsappNumber": "51923659476",
+    "whatsappUrl": "https://wa.me/51923659476",
+    "whatsappLabel": "+51 923 659 476",
+    "instagramUrl": "https://www.instagram.com/mayetorresfit",
+    "tiktokUrl": "https://www.tiktok.com/@mayetorresfit_",
+    "email": "{{TITULAR_EMAIL}}"
+  },
+  "plans": [
+    {
+      "id": "online",
+      "name": "Entrenamiento Online",
+      "price": "$60",
+      "period": "/ mes",
+      "whatsappMessage": "¡Hola Maye! Soy {nombre}. Acabo de enviar mi ficha en tu web y quiero comenzar con el plan *Entrenamiento Online ($60/mes)* para estructurar mis rutinas, progresar en mis cargas y mejorar mi técnica. ¿Cuáles son los siguientes pasos?"
+    },
+    {
+      "id": "integral",
+      "name": "Nutrición + Entrenamiento",
+      "price": "$85",
+      "period": "/ mes",
+      "whatsappMessage": "¡Hola Maye! Soy {nombre}. Acabo de enviar mi ficha en tu web y elegí el plan *Nutrición + Entrenamiento ($85/mes)*. Busco una transformación integral de mi composición corporal dentro y fuera del gym. ¿Cómo coordinamos la evaluación inicial?"
+    },
+    {
+      "id": "presencial",
+      "name": "Entrenamiento Presencial",
+      "price": "$200",
+      "period": "/ mes",
+      "whatsappMessage": "¡Hola Maye! Soy {nombre}. Acabo de enviar mi ficha en tu web para el plan *Entrenamiento Presencial ($200/mes)*. Quiero acompañamiento 1:1 en cada sesión para aprender técnica en tiempo real. ¿Qué horarios tienes disponibles?"
+    }
+  ],
+  "legal": {
+    "titular": "{{TITULAR_NOMBRE}}",
+    "documento": "{{TITULAR_NIF}}",
+    "domicilio": "{{TITULAR_DOMICILIO}}",
+    "email": "{{TITULAR_EMAIL}}",
+    "telefono": "+51 923 659 476",
+    "pais": "Perú",
+    "actualizado": "12 de diciembre de 2026"
+  }
+}
